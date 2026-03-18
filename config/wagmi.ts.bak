@@ -1,0 +1,3 @@
+// DEPRECATED - This file is no longer used
+// The project has been migrated from Wagmi to Starknet React
+// See app/starknet-provider.tsx for the current configuration

@@ -31,11 +31,39 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.env*
+.env
+.env.local
+.env.*.local
+.env.example
 
-# vercel
+# vercel & deployment
 .vercel
+.next
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# hardhat & contracts
+/artifacts
+/cache
+/typechain-types
+hardhat.config.cjs.bak
+*.sol.bak
+
+# deployments & sensitive data
+/deployments/*.json
+.vercel
+.vscode/settings.json
+
+# test & scripts
+run-tests.bat
+run-tests.sh
+build.log
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
