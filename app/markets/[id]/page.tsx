@@ -181,14 +181,17 @@ export default function MarketDetailPage() {
     let isMounted = true
 
     async function checkUserBet() {
+      if (!market) return // Additional null check
+      
       try {
-        console.log('🔍 Checking user bet for market:', market.marketId, 'address:', address)
+        const marketData = market as MarketData // Type assertion to ensure market is not null
+        console.log('🔍 Checking user bet for market:', marketData.marketId, 'address:', address)
         
         // Try to get user position
         let userPos: any = null
         try {
           userPos = (await publicClient.readContract({
-            address: market.address,
+            address: marketData.address,
             abi: MarketABI as any,
             functionName: 'getUserPosition',
             args: [address],
@@ -198,14 +201,14 @@ export default function MarketDetailPage() {
           // If getUserPosition doesn't exist, try the bet mappings directly
           try {
             const yesBet = (await publicClient.readContract({
-              address: market.address,
+              address: marketData.address,
               abi: MarketABI as any,
               functionName: 'yesBets',
               args: [address],
             })) as bigint
             
             const noBet = (await publicClient.readContract({
-              address: market.address,
+              address: marketData.address,
               abi: MarketABI as any,
               functionName: 'noBets',
               args: [address],
@@ -271,33 +274,34 @@ export default function MarketDetailPage() {
 
     // Refresh market data to show updated pools
     if (market && publicClient) {
+      const marketData = market as MarketData // Type assertion to ensure market is not null
       (async () => {
         try {
           console.log('📊 Fetching updated pool data...')
           
           const [totalPool, yesPool, noPool, isResolved, outcome] = await Promise.all([
             publicClient.readContract({
-              address: market.address,
+              address: marketData.address,
               abi: MarketABI as any,
               functionName: 'totalPool',
             }),
             publicClient.readContract({
-              address: market.address,
+              address: marketData.address,
               abi: MarketABI as any,
               functionName: 'yesPool',
             }),
             publicClient.readContract({
-              address: market.address,
+              address: marketData.address,
               abi: MarketABI as any,
               functionName: 'noPool',
             }),
             publicClient.readContract({
-              address: market.address,
+              address: marketData.address,
               abi: MarketABI as any,
               functionName: 'resolved',
             }),
             publicClient.readContract({
-              address: market.address,
+              address: marketData.address,
               abi: MarketABI as any,
               functionName: 'outcome',
             }),
